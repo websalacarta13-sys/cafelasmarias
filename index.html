@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Las Marías | El Sabor de Nicaragua en Cada Taza</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #5D4037;
+            --primary-dark: #3E2723;
+            --accent: #D4A574;
+            --accent-light: #F5E6D3;
+            --cream: #FDF8F3;
+            --white: #FFFFFF;
+            --dark: #2C1810;
+            --text: #4A3728;
+            --text-light: #8B7355;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(253, 248, 243, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 0.8rem 5%;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .navbar.scrolled .logo {
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .navbar.scrolled .nav-links a {
+            color: var(--text);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: var(--white) !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            transition: all 0.3s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu {
+            display: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .navbar.scrolled .mobile-menu {
+            color: var(--primary);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(62, 39, 35, 0.7), rgba(93, 64, 55, 0.6)),
+                        url('https://kimi-web-img.moonshot.cn/img/calayorigins.com/f6e64ed068d33df778a3f9d007c197c540ab95ea.png') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 165, 116, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--white);
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-images {
+            position: relative;
+        }
+
+        .about-images img {
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .about-images .img-main {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        .about-images .img-float {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 250px;
+            height: 180px;
+            object-fit: cover;
+            border: 5px solid var(--white);
+        }
+
+        .about-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .about-content p {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .feature-item i {
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        .feature-item span {
+            font-weight: 500;
+        }
+
+        /* ===== MENU ===== */
+        .menu-section {
+            background: var(--cream);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--accent);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .menu-tab.active, .menu-tab:hover {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .menu-card-content {
+            padding: 1.5rem;
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+        }
+
+        .menu-card .price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .menu-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .menu-badge {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.8rem;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery {
+            background: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(62, 39, 35, 0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay span {
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: var(--white);
+        }
+
+        .testimonials .section-header h2,
+        .testimonials .section-header p {
+            color: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .testimonial-stars {
+            color: #FFD700;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-card p {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+        }
+
+        .testimonial-author-info h4 {
+            font-weight: 600;
+        }
+
+        .testimonial-author-info span {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* ===== LOCATIONS ===== */
+        .locations {
+            background: var(--cream);
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .location-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .location-map {
+            height: 250px;
+            width: 100%;
+            border: none;
+        }
+
+        .location-info {
+            padding: 1.5rem;
+        }
+
+        .location-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .location-info p {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .location-info i {
+            color: var(--accent);
+            width: 20px;
+        }
+
+        .location-hours {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--accent-light);
+        }
+
+        .location-hours h4 {
+            font-size: 0.9rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .location-hours p {
+            font-size: 0.9rem;
+        }
+
+        .location-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .location-btn:hover {
+            background: var(--primary);
+        }
+
+        /* ===== CTA ===== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--accent), #C4956A);
+            text-align: center;
+            color: var(--white);
+            padding: 5rem 5%;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--white);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-col h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-col p, .footer-col a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            line-height: 2;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-images .img-float {
+                display: none;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 5%;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-coffee"></i> Café Las Marías
+        </a>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#menu">Menú</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#opiniones">Opiniones</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+            <li><a href="#ubicacion" class="nav-cta">Reservar</a></li>
+        </ul>
+        <div class="mobile-menu" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Café Las Marías</h1>
+            <p>El auténtico sabor del café nicaragüense, servido con pasión en cada taza</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary">Ver Menú</a>
+                <a href="#ubicacion" class="btn-outline">Cómo Llegar</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="nosotros">
+        <div class="about-grid">
+            <div class="about-images">
+                <img src="https://kimi-web-img.moonshot.cn/img/calayorigins.com/f6e64ed068d33df778a3f9d007c197c540ab95ea.png" alt="Interior de Café Las Marías" class="img-main">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/88e80312c29c1177d047ee8fe97e18ce9af11144.jpg" alt="Barra de Café Las Marías" class="img-float">
+            </div>
+            <div class="about-content">
+                <h3>Un Rincón de Nicaragua en Cada Sorbo</h3>
+                <p>Café Las Marías nace del amor por el café de especialidad nicaragüense. Ubicado en el corazón de Managua, nuestro espacio combina un ambiente cálido y acogedor con la mejor selección de cafés de la <strong>Finca Santa Rita</strong>, reconocidos por su calidad excepcional.</p>
+                <p>Ya sea que busques un desayuno completo, un brunch relajado o simplemente una pausa para disfrutar de un buen café, en Las Marías encontrarás el lugar perfecto para cada momento.</p>
+                <div class="features">
+                    <div class="feature-item">
+                        <i class="fas fa-mug-hot"></i>
+                        <span>Café de Especialidad</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>Desayunos & Brunch</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-wifi"></i>
+                        <span>WiFi Gratis</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-wheelchair"></i>
+                        <span>Acceso Universal</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-parking"></i>
+                        <span>Estacionamiento</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-snowflake"></i>
+                        <span>Aire Acondicionado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="menu-section" id="menu">
+        <div class="section-header">
+            <h2>Nuestro Menú</h2>
+            <div class="divider"></div>
+            <p>Descubre nuestras especialidades preparadas con ingredientes frescos y de la más alta calidad</p>
+        </div>
+        <div class="menu-tabs">
+            <button class="menu-tab active" onclick="filterMenu('all')">Todo</button>
+            <button class="menu-tab" onclick="filterMenu('breakfast')">Desayunos</button>
+            <button class="menu-tab" onclick="filterMenu('coffee')">Cafés</button>
+            <button class="menu-tab" onclick="filterMenu('smoothies')">Batidos</button>
+            <button class="menu-tab" onclick="filterMenu('salads')">Ensaladas</button>
+            <button class="menu-tab" onclick="filterMenu('sandwiches')">Sándwiches</button>
+        </div>
+        <div class="menu-grid" id="menuGrid">
+            <!-- Desayunos -->
+            <div class="menu-card" data-category="breakfast">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/88e80312c29c1177d047ee8fe97e18ce9af11144.jpg" alt="Desayuno Nicaragüense">
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Desayuno Nicaragüense</h3>
+                        <span class="price">C$ 280</span>
+                    </div>
+                    <p>Gallo pinto, huevos al gusto, queso frito, plátano maduro, crema y tortilla. El clásico de siempre.</p>
+                    <span class="menu-badge">⭐ Más Pedido</span>
+                </div>
+            </div>
+            <div class="menu-card" data-category="breakfast">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/a2270d83e4199f97260111454899ed76aea1083b.jpg" alt="Eggs Benedict">
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Eggs Benedict</h3>
+                        <span class="price">C$ 320</span>
+                    </div>
+                    <p>Huevos pochados sobre muffin inglés con jamón y salsa holandesa casera. Una delicia internacional.</p>
+                    <span class="menu-badge">🌟 Recomendado</span>
+                </div>
+            </div>
+            <div class="menu-card" data-category="breakfast">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/c75c2172914758e57b01b682941f2cc6f282ef43.jpg" alt="French Toast">
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>French Toast</h3>
+                        <span class="price">C$ 250</span>
+                    </div>
+                    <p>Pan brioche bañado en huevo, servido con mantequilla de maní y jarabe de maple. Irresistible.</p>
+                    <span class="menu-badge">🍫 Con Chocolate</span>
+                </div>
+            </div>
+            <!-- Cafés -->
+            <div class="menu-card" data-category="coffee">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/9851a8d470b84a699a059e92a85ba21d45c5ddd6.jpg" alt="Café de Especialidad">
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Café Finca Santa Rita</h3>
+                        <span class="price">C$ 120</span>
+                    </div>
+                    <p>Café de especialidad de origen nicaragüense, preparado en métodos V60, Chemex o espresso.</p>
+                    <span class="menu-badge">☕ Especialidad</span>
+                </div>
+            </div>
+            <div class="menu-card" data-category="coffee">
+                <img src="https://kimi-web-img.moonshot.cn/img/calayorigins.com/f6e64ed068d33df778a3f9d007c197c540ab95ea.png" alt="Chocolate Caliente">
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Chocolate Caliente Artesanal</h3>
+                        <span class="price">C$ 150</span>
+                    </div>
+                    <p>Preparado con nuestras barras de chocolate artesanal. Cremoso, intenso y reconfortante.</p>
+                    <span class="menu-badge">🍫 Artesanal</span>
+                </div>
+            </div>
+            <!-- Batidos -->
+            <div class="menu-card" data-category="smoothies">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/93318c20bac86252f15edcc778b1a53eb4013b2c.jpg" alt="Batidos">
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Batido de Frutas Tropicales</h3>
+                        <span class="price">C$ 180</span>
+                    </div>
+                    <p>Mezcla de piña, mango, maracuyá y plátano con leche o agua. Refrescante y natural.</p>
+                    <span class="menu-badge">🥭 Natural</span>
+                </div>
+            </div>
+            <!-- Ensaladas -->
+            <div class="menu-card" data-category="salads">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/9851a8d470b84a699a059e92a85ba21d45c5ddd6.jpg" alt="Ensalada">
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Ensalada de Pollo & Manzana</h3>
+                        <span class="price">C$ 290</span>
+                    </div>
+                    <p>Mix de lechugas, pollo a la plancha, manzana verde, arándanos, queso azul y nueces.</p>
+                    <span class="menu-badge">🥗 Saludable</span>
+                </div>
+            </div>
+            <!-- Sándwiches -->
+            <div class="menu-card" data-category="sandwiches">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/88e80312c29c1177d047ee8fe97e18ce9af11144.jpg" alt="Sándwich">
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Sándwich Club Las Marías</h3>
+                        <span class="price">C$ 260</span>
+                    </div>
+                    <p>Triple capa con pollo, jamón, tocino, lechuga, tomate y mayonesa especial en pan artesanal.</p>
+                    <span class="menu-badge">🥪 Clásico</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="galeria">
+        <div class="section-header">
+            <h2>Galería</h2>
+            <div class="divider"></div>
+            <p>Un vistazo a nuestro ambiente acogedor y nuestros platos más deliciosos</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://kimi-web-img.moonshot.cn/img/calayorigins.com/f6e64ed068d33df778a3f9d007c197c540ab95ea.png" alt="Interior principal">
+                <div class="gallery-overlay">
+                    <span><i class="fas fa-couch"></i> Ambiente Acogedor</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/9851a8d470b84a699a059e92a85ba21d45c5ddd6.jpg" alt="Barra de café">
+                <div class="gallery-overlay">
+                    <span><i class="fas fa-coffee"></i> Barra de Especialidad</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/88e80312c29c1177d047ee8fe97e18ce9af11144.jpg" alt="French Toast">
+                <div class="gallery-overlay">
+                    <span><i class="fas fa-bread-slice"></i> French Toast Especial</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/a2270d83e4199f97260111454899ed76aea1083b.jpg" alt="Desayunos">
+                <div class="gallery-overlay">
+                    <span><i class="fas fa-egg"></i> Desayunos Completos</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/93318c20bac86252f15edcc778b1a53eb4013b2c.jpg" alt="Batidos">
+                <div class="gallery-overlay">
+                    <span><i class="fas fa-blender"></i> Batidos Naturales</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/c75c2172914758e57b01b682941f2cc6f282ef43.jpg" alt="Chocolate">
+                <div class="gallery-overlay">
+                    <span><i class="fas fa-cookie-bite"></i> Chocolate Caliente</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="opiniones">
+        <div class="section-header">
+            <h2>Lo que dicen nuestros clientes</h2>
+            <div class="divider" style="background: var(--accent-light);"></div>
+            <p>Experiencias reales de quienes nos visitan</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"El desayuno nicaragüense es espectacular y el café de la Finca Santa Rita es de otro nivel. El ambiente es perfecto para trabajar o reunirse con amigos. ¡Totalmente recomendado!"</p>
+                <div class="testimonial-author">
+                    <img src="https://ui-avatars.com/api/?name=María+G&background=D4A574&color=fff" alt="María G.">
+                    <div class="testimonial-author-info">
+                        <h4>María G.</h4>
+                        <span>Cliente frecuente · Managua</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"Los Eggs Benedict son los mejores de Managua. El servicio es excelente y el lugar tiene un diseño muy bonito y acogedor. Perfecto para un brunch de domingo."</p>
+                <div class="testimonial-author">
+                    <img src="https://ui-avatars.com/api/?name=Carlos+R&background=5D4037&color=fff" alt="Carlos R.">
+                    <div class="testimonial-author-info">
+                        <h4>Carlos R.</h4>
+                        <span>Viajero · TripAdvisor</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p>"Una excelente opción para estudiantes y empresarios. WiFi rápido, buen café y porciones generosas a muy buen precio. Las barras de chocolate son un must."</p>
+                <div class="testimonial-author">
+                    <img src="https://ui-avatars.com/api/?name=Ana+L&background=8B7355&color=fff" alt="Ana L.">
+                    <div class="testimonial-author-info">
+                        <h4>Ana L.</h4>
+                        <span>Estudiante · UNI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATIONS -->
+    <section class="locations" id="ubicacion">
+        <div class="section-header">
+            <h2>Encuéntranos</h2>
+            <div class="divider"></div>
+            <p>Visítanos en cualquiera de nuestras dos ubicaciones en Managua</p>
+        </div>
+        <div class="locations-grid">
+            <!-- Las Colinas -->
+            <div class="location-card">
+                <iframe class="location-map" 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.5!2d-86.268!3d12.098!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f71560f1a0e0c0f%3A0x0!2sCaf%C3%A9%20Las%20Mar%C3%ADas!5e0!3m2!1ses!2sni!4v1" 
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                <div class="location-info">
+                    <h3><i class="fas fa-map-marker-alt"></i> Las Colinas</h3>
+                    <p><i class="fas fa-location-dot"></i> Primera entrada a Las Colinas, 3 cuadras arriba, Uniplaza Las Colinas</p>
+                    <p><i class="fas fa-phone"></i> +505 8244-6726</p>
+                    <div class="location-hours">
+                        <h4><i class="fas fa-clock"></i> Horario</h4>
+                        <p>Lunes a Sábado: 7:00 AM - 9:00 PM</p>
+                        <p>Domingo: 8:00 AM - 8:00 PM</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/Café+Las+Marías+Las+Colinas+Managua" target="_blank" class="location-btn">
+                        <i class="fas fa-directions"></i> Cómo Llegar
+                    </a>
+                </div>
+            </div>
+            <!-- Galerías Santo Domingo -->
+            <div class="location-card">
+                <iframe class="location-map" 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.5!2d-86.245!3d12.085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f71560f1a0e0c0f%3A0x0!2sGaler%C3%ADas%20Santo%20Domingo!5e0!3m2!1ses!2sni!4v1" 
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                <div class="location-info">
+                    <h3><i class="fas fa-map-marker-alt"></i> Galerías Santo Domingo</h3>
+                    <p><i class="fas fa-location-dot"></i> Km-7 Carretera a Masaya, Centro Comercial Galerías Santo Domingo</p>
+                    <p><i class="fas fa-phone"></i> +505 2276-5080</p>
+                    <div class="location-hours">
+                        <h4><i class="fas fa-clock"></i> Horario</h4>
+                        <p>Lunes a Domingo: 10:00 AM - 9:00 PM</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/Café+Las+Marías+Galerías+Santo+Domingo" target="_blank" class="location-btn">
+                        <i class="fas fa-directions"></i> Cómo Llegar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>¿Listo para vivir la experiencia Las Marías?</h2>
+        <p>Síguenos en redes sociales y mantente al día con nuestras promociones y novedades</p>
+        <a href="#menu" class="btn-primary" style="background: var(--white); color: var(--accent); border-color: var(--white);">Ver Menú Completo</a>
+        <div class="social-links">
+            <a href="https://www.instagram.com/cafelasmarias16" target="_blank" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/cafelasmarias" target="_blank" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://wa.me/50582446726" target="_blank" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3><i class="fas fa-coffee"></i> Café Las Marías</h3>
+                <p>El auténtico sabor del café nicaragüense desde 2016. Comprometidos con la calidad, el ambiente acogedor y la excelencia en cada taza.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Enlaces Rápidos</h3>
+                <a href="#inicio">Inicio</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#menu">Menú</a>
+                <a href="#galeria">Galería</a>
+                <a href="#ubicacion">Ubicación</a>
+            </div>
+            <div class="footer-col">
+                <h3>Contacto</h3>
+                <a href="tel:+50582446726"><i class="fas fa-phone"></i> +505 8244-6726</a>
+                <a href="tel:+50522765080"><i class="fas fa-phone"></i> +505 2276-5080</a>
+                <a href="mailto:info@cafelasmarias.com.ni"><i class="fas fa-envelope"></i> info@cafelasmarias.com.ni</a>
+                <a href="https://www.instagram.com/cafelasmarias16" target="_blank"><i class="fab fa-instagram"></i> @cafelasmarias16</a>
+            </div>
+            <div class="footer-col">
+                <h3>Servicios</h3>
+                <a href="#"><i class="fas fa-wifi"></i> WiFi Gratis</a>
+                <a href="#"><i class="fas fa-parking"></i> Estacionamiento</a>
+                <a href="#"><i class="fas fa-wheelchair"></i> Acceso Universal</a>
+                <a href="#"><i class="fas fa-snowflake"></i> Aire Acondicionado</a>
+                <a href="#"><i class="fas fa-box"></i> Para Llevar</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2026 Café Las Marías. Todos los derechos reservados. | Diseñado con <i class="fas fa-heart" style="color: var(--accent);"></i> en Nicaragua</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Menu filter
+        function filterMenu(category) {
+            const cards = document.querySelectorAll('.menu-card');
+            const tabs = document.querySelectorAll('.menu-tab');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeInUp 0.5s ease';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.background = 'rgba(253, 248, 243, 0.98)';
+            navLinks.style.padding = '1rem';
+            navLinks.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+        }
+    </script>
+</body>
+</html>
